@@ -1,69 +1,27 @@
-import Image from "next/image";
+const projects = [
+  { number: "01", title: "Axiom of the Broken Sun", role: "Game designer · Programmer · Animator", date: "Dec 2025 — Jul 2026", summary: "A 2D platformer and turn-based hybrid built around core mechanics, level design, and gameplay systems that give players clear, responsive feedback.", details: ["Voice recognition for spoken spell-casting commands", "Animation systems connected directly to gameplay actions"], tint: "project-sun" },
+  { number: "02", title: "Infection Invasion", role: "Game programmer · QA tester", date: "Jul 2024 — Aug 2024", summary: "A 2D top-down zombie survival game with wave-based enemy spawning, projectile combat, barricade repair, and a live health and score HUD.", details: ["Three enemy types, weapon switching, and ammo pickups", "Persistent high scores, day-night lighting, and obstacle avoidance"], tint: "project-infection" },
+  { number: "03", title: "RetroHopper", role: "Game designer · Sound engineer · Animator · QA tester", date: "Jun 2023 — Jul 2023", summary: "An interactive JavaScript endless runner controlled through MoveNet computer-vision pose detection and webcam input.", details: ["Jump and crouch controls mapped to player movement", "Real-time loops, collision detection, randomized obstacles, audio, and animation"], tint: "project-retro" },
+];
+
+const skillGroups = [["Languages", "TypeScript", "JavaScript", "C#"], ["Backend", "Node.js", "Express.js", "Next.js", "NestJS"], ["Data", "PostgreSQL", "Supabase", "Database management"], ["Game engines", "Unity", "Godot", "2D gameplay animation"]];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main>
+    <header className="topbar"><a className="wordmark" href="#top" aria-label="John Patrick Pineda home">JP<span>.</span></a><nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+    
+    <section className="hero" id="top"><p className="eyebrow">Portfolio · 2026</p><h1>Building worlds<br /><span>and the systems</span><br />behind them.</h1><div className="hero-footer"><p>John Patrick Pineda is a game designer, programmer, and backend developer from Iloilo, Philippines.</p><a className="text-link" href="#work">See selected work <span aria-hidden="true">↘</span></a></div><div className="hero-mark" aria-hidden="true"><span>JP</span><i /></div></section>
+
+    <section className="section about-section" id="about"><div className="section-label">01 / About me</div><div className="about-copy"><h2>Practical software, memorable play.</h2><p>I work across backend development and game creation. My focus is on useful software for everyday needs and games with distinctive mechanics that invite people to keep exploring.</p><p>From API integration and database management to gameplay programming and animation, I enjoy making the moving parts feel intentional.</p></div></section>
+
+    <section className="section skills-section" id="skills"><div className="section-label">02 / Skills</div><div className="skills-grid">{skillGroups.map(([heading, ...skills], index) => <article className="skill-group" key={heading}><span>0{index + 1}</span><h3>{heading}</h3><ul>{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></article>)}</div></section>
+
+    <section className="section work-section" id="work"><div className="work-heading"><div className="section-label">03 / Featured projects</div><p>Selected experiments in interaction, gameplay, and technical craft.</p></div><div className="project-list">{projects.map((project) => <article className={`project ${project.tint}`} key={project.title}><div className="project-art" aria-hidden="true"><span className="project-index">{project.number}</span><div className="art-shape"><i /><b /><em /></div></div><div className="project-content"><div className="project-meta"><span>{project.role}</span><span>{project.date}</span></div><h3>{project.title}</h3><p>{project.summary}</p><ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></div></article>)}</div></section>
+
+    <section className="section experience-section" id="experience"><div className="section-label">04 / Experience</div><div><div className="experience-intro"><h2>Designing, programming, testing, and tuning.</h2><p>Project work has placed me in hands-on roles across game design, programming, animation, sound, and quality assurance.</p></div><div className="role-list"><div><span>2025—2026</span><strong>Axiom of the Broken Sun</strong><p>Game designer / Programmer / Animator</p></div><div><span>2024</span><strong>Infection Invasion</strong><p>Game programmer / QA tester</p></div><div><span>2023</span><strong>RetroHopper</strong><p>Game designer / Sound engineer / Animator / QA tester</p></div></div></div></section>
+
+    <section className="section education-section" id="education"><div className="section-label">05 / Education</div><div className="education-card"><span>2021—2026</span><h2>Central Philippine University</h2><p>Bachelor of Science in Software Engineering</p></div></section>
+
+    <footer className="contact" id="contact"><div><p className="eyebrow">06 / Contact</p><h2>Have a project<br />in mind?</h2></div><div className="contact-actions"><a className="email-link" href="mailto:johnpatrickpineda360@gmail.com">johnpatrickpineda360@gmail.com <span>↗</span></a><p>Aquino Nobleza East, Janiuay, Iloilo<br />0951 990 3342</p></div><div className="footer-bottom"><span>© 2026 John Patrick Pineda</span><a href="#top">Back to top ↑</a></div></footer>
+  </main>;
 }
